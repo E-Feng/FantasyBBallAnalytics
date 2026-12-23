@@ -57,15 +57,26 @@ function BoxScoresContainer(props) {
   let startDate;
   let endDate;
 
-  matchupPeriods.forEach((period) => {
-    const scheduleDates = matchupsSchedule[platform][period];
+  // Yahoo leagues carry their own week dates, which can differ from the
+  // shared schedule
+  const leagueWeekRow = scoreboard.find(
+    (row) => row.week === week && row.weekStart && row.weekEnd
+  );
 
-    startDate = startDate ? startDate : scheduleDates[0];
-    endDate = endDate ? endDate : scheduleDates[1];
+  if (leagueWeekRow) {
+    startDate = leagueWeekRow.weekStart;
+    endDate = leagueWeekRow.weekEnd;
+  } else {
+    matchupPeriods.forEach((period) => {
+      const scheduleDates = matchupsSchedule[platform][period];
 
-    startDate = scheduleDates[0] < startDate ? scheduleDates[0] : startDate;
-    endDate = scheduleDates[1] > endDate ? scheduleDates[1] : endDate;
-  });
+      startDate = startDate ? startDate : scheduleDates[0];
+      endDate = endDate ? endDate : scheduleDates[1];
+
+      startDate = scheduleDates[0] < startDate ? scheduleDates[0] : startDate;
+      endDate = scheduleDates[1] > endDate ? scheduleDates[1] : endDate;
+    });
+  }
 
   nbaSchedule.forEach((g) => {
     g.teamIds = g.teams.map((t) => PRO_TEAM_IDS[t]);
@@ -103,10 +114,10 @@ function BoxScoresContainer(props) {
     p.gameStatus = Object.values(datesPlayed);
   });
 
-  // Checked game state
-  const [checkedGames, setCheckedGames] = useState(
-    getCheckedGames(teamId, week)
-  );
+  // Checked game state: user toggles for the current week/team. Null means
+  // no toggles yet, so use the game statuses computed above for this render
+  const [checkedGamesState, setCheckedGames] = useState(null);
+  const checkedGames = checkedGamesState || getCheckedGames(teamId, week);
 
   const weekBoxScores = fullScoreboard.filter((row) => row.week === week);
   const homeBoxScore = weekBoxScores.find((row) => row.teamId === teamId);
@@ -121,10 +132,8 @@ function BoxScoresContainer(props) {
     if (isNaN(newWeek)) return;
 
     setWeek(newWeek);
-
-    const newCheckedGames = getCheckedGames(teamId, newWeek);
-
-    setCheckedGames(newCheckedGames);
+    // Reset toggles; they're rebuilt from the new week's games on next render
+    setCheckedGames(null);
   };
 
   const handleTeamIdChange = (e) => {
@@ -133,19 +142,16 @@ function BoxScoresContainer(props) {
 
     setTeamId(newTeamId);
     localStorage.setItem('teamId', newTeamId);
-
-    const newCheckedGames = getCheckedGames(newTeamId, week);
-
-    setCheckedGames(newCheckedGames);
+    setCheckedGames(null);
   };
 
   const handleGameChange = (event, playerId, i) => {
-    const gameStatus = checkedGames[playerId];
+    const gameStatus = [...checkedGames[playerId]];
     gameStatus[i] = gameStatus[i] === 1 ? 0 : 1;
 
     setCheckedGames({
       ...checkedGames,
-      playerId: gameStatus,
+      [playerId]: gameStatus,
     });
   };
 
