@@ -110,7 +110,7 @@ function LeagueChangeModal(props) {
   const cookieInfoLink =
     'https://chrome.google.com/webstore/detail/espn-cookie-finder/oapfffhnckhffnpiophbcmjnpomjkfcj';
   const yahooAuthLink =
-    'https://api.login.yahoo.com/oauth2/request_auth?client_id=dj0yJmk9Y0NLbVduVG0wTFdBJmQ9WVdrOWJYVkJSbG8wYTNjbWNHbzlNQT09JnM9Y29uc3VtZXJzZWNyZXQmc3Y9MCZ4PTYz&redirect_uri=oob&response_type=code&language=en-us';
+    'https://api.login.yahoo.com/oauth2/request_auth?client_id=dj0yJmk9SU1LemgxYVNYRGZmJmQ9WVdrOU1HbHZSekp3YlVZbWNHbzlNQT09JnM9Y29uc3VtZXJzZWNyZXQmc3Y9MCZ4PWE0&redirect_uri=oob&response_type=code&language=en-us';
 
   return ReactDOM.createPortal(
     <>
