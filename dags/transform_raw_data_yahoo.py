@@ -72,7 +72,7 @@ def transform_roster_to_df(data: dict):
             player = player["player"]
 
             row["playerId"] = player["player_id"]
-            row["lineupSlotId"] = consts.SLOT_IDS_MAP_TO_ESPNget(player["selected_position"]["position"])
+            row["lineupSlotId"] = consts.SLOT_IDS_MAP_TO_ESPN.get(player["selected_position"]["position"], -1)
             row["eligibleSlots"] = map_yahoo_positions_to_espn(player["eligible_positions"])
             row["acquisitionType"] = ""
 
