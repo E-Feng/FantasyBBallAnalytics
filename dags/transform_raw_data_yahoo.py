@@ -173,6 +173,12 @@ def transform_scoreboard_to_df(data: dict):
             # Clean null values
             row = {k: v for k, v in row.items() if (type(v) == int or type(v) == float)}
 
+            # Yahoo matchup week dates (YYYY-MM-DD), which can differ from ESPN's
+            if match["matchup"].get("week_start"):
+                row["weekStart"] = match["matchup"]["week_start"]
+            if match["matchup"].get("week_end"):
+                row["weekEnd"] = match["matchup"]["week_end"]
+
             data_array.append(row)
 
     df = pd.DataFrame.from_records(data_array)
