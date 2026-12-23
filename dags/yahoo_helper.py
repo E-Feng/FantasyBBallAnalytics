@@ -109,8 +109,13 @@ def update_player_list():
             else:
                 cont = False
         else:
+            print(f"Failed fetching Yahoo players at start={start}, code:{res.status_code} {res.text[:200]}")
             cont = False
 
         start += inc
+
+    if not players_data:
+        print("No Yahoo players fetched, keeping existing yahoo_players_map.json")
+        return
 
     upload_data_to_s3(players_data, "yahoo_players_map.json", "nba-player-stats")
